@@ -46,3 +46,18 @@ def normalize_inverse_series(series):
     epsilon = 1e-5
     inv_series = 1 / (series + epsilon)
     return normalize_series(inv_series)
+
+def normalize_exponential_decay(series, k=400):
+    """
+    Normalize using exponential decay.
+    Score = exp(-distance / k)
+    
+    k is the decay constant (distance where score drops to ~0.37).
+    e.g. k=400 means:
+    0 km -> 1.0
+    400 km -> 0.37
+    800 km -> 0.13
+    2000 km -> 0.006
+    """
+    # Simply apply the formula element-wise
+    return np.exp(-series / k)

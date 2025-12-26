@@ -100,6 +100,12 @@ Reference: [astral.sh/uv](https://github.com/astral-sh/uv)
     uv run streamlit run app/main.py
     ```
 
+    **Or run via Terminal CLI:**
+
+    ```bash
+    uv run main.py
+    ```
+
 4. **Run Tests**:
 
     ```bash
@@ -125,6 +131,12 @@ Reference: [astral.sh/uv](https://github.com/astral-sh/uv)
 
     ```bash
     streamlit run app/main.py
+    ```
+
+    **Or run via Terminal CLI:**
+
+    ```bash
+    python main.py
     ```
 
 4. **Run Tests**:

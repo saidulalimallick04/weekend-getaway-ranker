@@ -131,15 +131,32 @@ class WeekendGetawayRanker:
             axis=1
         )
         
-        # Filter: Exclude places > 2000km (Unrealistic for weekend drive?)
-        # Let's keep it open but user can see distance.
+        # Filter: Exclude places > 500km (Strict Weekend Feasibility Limit)
+        # User Feedback: >1000km is impossible for a 2-day weekend trip.
+        # 500km one-way is approx 8-9 hours drive, which is the absolute max for a weekend.
+        ranked_df = ranked_df[ranked_df['Distance_km'] <= 500].copy()
 
         # 2. Normalize Metrics
         ranked_df['Norm_Rating'] = normalize_series(ranked_df['Rating'])
         ranked_df['Norm_Popularity'] = normalize_log_series(ranked_df['Reviews'])
-        ranked_df['Norm_Distance_Score'] = normalize_inverse_series(ranked_df['Distance_km'])
+        
+        # Use Exponential Decay for distance (k=400km)
+        # This aggressively penalizes long distances regardless of dataset min/max
+        from src.utils import normalize_exponential_decay
+        ranked_df['Norm_Distance_Score'] = normalize_exponential_decay(ranked_df['Distance_km'], k=400)
 
         # 3. Calculate Final Score
+        # Validate and normalize weights to ensure they sum to 1.0
+        # This guarantees the Final Score is between 0.0 and 1.0 (0-100%)
+        total_weight = weight_rating + weight_popularity + weight_distance
+        if total_weight > 0:
+            weight_rating /= total_weight
+            weight_popularity /= total_weight
+            weight_distance /= total_weight
+        else:
+            # Fallback if all weights are 0 (should not happen in UI but good for safety)
+            weight_rating = weight_popularity = weight_distance = 0.33
+
         ranked_df['Score'] = (
             (weight_rating * ranked_df['Norm_Rating']) +
             (weight_popularity * ranked_df['Norm_Popularity']) +

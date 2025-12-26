@@ -66,9 +66,9 @@ try:
         
         st.divider()
         st.markdown("<h2 style='text-align: center; font-size: 1.5em;'>Your Preferences</h2>", unsafe_allow_html=True)
-        w_rating = st.slider("Rating Importance", 0.0, 1.0, 0.4, 0.1)
-        w_dist = st.slider("Distance Importance", 0.0, 1.0, 0.3, 0.1)
-        w_pop = st.slider("Popularity Importance", 0.0, 1.0, 0.3, 0.1)
+        w_rating = st.slider("Rating Preference", 1.0, 10.0, 4.0, 0.5)
+        w_dist = st.slider("Distance Preference", 1.0, 10.0, 3.0, 0.5)
+        w_pop = st.slider("Popularity Preference", 1.0, 10.0, 3.0, 0.5)
         
         st.divider()
         st.caption("Developed by Sami")
