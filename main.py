@@ -63,10 +63,10 @@ def main():
     # 3. Preferences (Optional)
     print("\n------------------------------")
     print("⚙️  Ranking Preferences")
-    print("Default: Rating (4), Distance (3), Popularity (3)")
+    print("Default: Rating (3), Distance (7), Popularity (3)")
     change_weights = input("Would you like to customize preferences? (y/N): ").strip().lower()
     
-    w_rating, w_dist, w_pop = 4.0, 3.0, 3.0
+    w_rating, w_dist, w_pop = 2.5, 7.5, 2.5
     
     if change_weights == 'y':
         try:
@@ -75,7 +75,7 @@ def main():
             w_pop = float(input("Popularity Preference (1 - 10): "))
         except ValueError:
             print("Invalid input. Using defaults.")
-            w_rating, w_dist, w_pop = 4.0, 3.0, 3.0
+            w_rating, w_dist, w_pop = 2.5, 7.5, 2.5
 
     # 4. Rank
     print("\n🔍 Ranking destinations...")

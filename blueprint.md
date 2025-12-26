@@ -116,6 +116,37 @@ This document outlines the 12-phase development journey for the **Weekend Getawa
   * Improve information hierarchy (Logistics vs Quality metrics).
 * **Step 12.3**: Fix Caching issues to ensure live code updates reflect immediately.
 
+## 💻 Phase 13: CLI Implementation
+
+**Goal**: Provide a terminal-based interface for quick interaction.
+
+* **Step 13.1**: Create `main.py` in the root directory.
+* **Step 13.2**: Implement interactive prompts for State, City, and Preferences.
+* **Step 13.3**: Display formatted results (tables) in the console.
+
+## 🧠 Phase 14: Core Logic Refinement
+
+**Goal**: Improve ranking accuracy and robustness.
+
+* **Step 14.1**: Switch from "Inverse normalization" to "Exponential Decay" (`k=400`) for distance scoring.
+  * *Reason*: Better penalization of long distances.
+* **Step 14.2**: Implement **Preference Normalization**.
+  * Ensure user weights (e.g., 4, 3, 3) are normalized to sum to 1.0 internaly, keeping "Match %" ≤ 100%.
+
+## 🚧 Phase 15: Feasibility Constraints
+
+**Goal**: Ensure recommendations are physically realistic for a weekend.
+
+* **Step 15.1**: Implement a **Hard Filter** for Distance (Max 500km).
+  * *Reason*: >500km is feasible for a 2-day trip; >1000km is not.
+
+## 🎚️ Phase 16: Usability Scaling
+
+**Goal**: Make input controls more user-friendly.
+
+* **Step 16.1**: Update input scale from `0.0-1.0` (Float) to `1-10` (Integer-friendly).
+* **Step 16.2**: Apply this scale to both Streamlit Sliders and CLI Prompts.
+
 ---
 
 ## 👨‍💻 Author
